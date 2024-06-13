@@ -7,8 +7,8 @@ require_versioned_package busybox ${BB_STRONG_VERSION}
 require_versioned_package extras ${EXTRAS_STRONG_VERSION}
 
 # Expand busybox symbolic links
-echo "[INF] Expanding busybox links"
 BB_BINARY=packages.d/busybox/busybox-${BB_STRONG_VERSION}/sbin/busybox
+echo "[INF] Expanding busybox links ($BB_BINARY)"
 [ ! -x $BB_BINRAY ] && exit 1
 for CMD in $(${BB_BINARY} --list); do
     [ ! -f "${DESTDIR}/bin/${CMD}" ] && ln -vs "/sbin/busybox" "${DESTDIR}/bin/${CMD}"
