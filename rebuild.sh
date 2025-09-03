@@ -94,6 +94,7 @@ while [ $libs_missing -eq 1 ]; do
     [ -z "$libs" ] && continue
     for l in $libs; do
       if [ ! -f ${DESTDIR}$l ]; then
+        mkdir -p `dirname ${DESTDIR}$l`
         libs_missing=1
         cp -v $l ${DESTDIR}$l
       fi

@@ -53,17 +53,16 @@ $(CURL_MAKEFILE): $(CURL_CONFIGURE)
 	  --disable-tls-srp \
 	  --disable-ntlm-wb \
 	  --without-winssl \
-	  --without-darwinssl \
 	  --without-gnutls \
 	  --without-polarssl \
 	  --without-cyassl \
 	  --without-axtls \
  	  --without-nss \
 	  --without-libssh2 \
-	  --without-libmetalink \
 	  --without-libidn \
 	  --without-winidn \
 	  --without-librtmp \
+    --with-openssl \
 	  --disable-verbose	
 
 $(CURL_CONFIGURE): | $(CURL_TARBALL)

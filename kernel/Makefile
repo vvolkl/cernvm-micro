@@ -8,7 +8,8 @@ all: $(KERNEL_DIR)/~done
 $(KERNEL_DIR)/~done:
 	rm -rf $(KERNEL_DIR)
 	mkdir -p $(KERNEL_DIR)
-	curl $(KERNEL_SOURCE) > $(KERNEL_TARBALL) 2>/dev/null
+	#curl $(KERNEL_SOURCE) > $(KERNEL_TARBALL) 2>/dev/null
+	cp /home/vavolkl/r/cernvm-kernel/dist/cernvm-kernel-5.15.160-1.cernvm.x86_64.tar.gz $(KERNEL_TARBALL)
 	tar xfz $(KERNEL_TARBALL)
 	cd $(KERNEL_DIR) && rm -rf firmware-* headers-* && mv modules-*/lib . && rmdir modules-*
 	rm -f $(KERNEL_TARBALL)	

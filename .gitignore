@@ -1,0 +1,5 @@
+packages.d
+kernel/cernvm-kernel*
+ucernvm*
+initrd*
+
